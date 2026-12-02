@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Useless Web — Unlimited</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:#10101b;
+  --panel:#191929;
+  --panel2:#222238;
+  --text:#f5f4ff;
+  --muted:#9999b5;
+  --accent:#a78bfa;
+  --accent2:#f472b6;
+  --border:#34344c;
+  --glow:rgba(167,139,250,.22);
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Inter,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  transition:.3s;
+}
+button,input {font:inherit}
+button {cursor:pointer}
+a {color:inherit;text-decoration:none}
+.app {max-width:1450px;margin:auto;padding:22px}
+header {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;flex-wrap:wrap;margin-bottom:28px;
+}
+.logo {display:flex;align-items:center;gap:12px;font-size:22px;font-weight:900}
+.logo-icon {
+  width:44px;height:44px;border-radius:14px;
+  display:grid;place-items:center;font-size:24px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+}
+.logo span {color:var(--accent)}
+.header-actions {display:flex;gap:9px;flex-wrap:wrap}
+.btn {
+  background:var(--panel2);color:var(--text);
+  border:1px solid var(--border);padding:11px 16px;
+  border-radius:12px;font-weight:700;transition:.2s;
+}
+.btn:hover {transform:translateY(-3px);border-color:var(--accent);box-shadow:0 5px 20px var(--glow)}
+.primary {
+  background:linear-gradient(120deg,var(--accent),var(--accent2));
+  color:white;border:0;
+}
+nav {
+  display:flex;gap:7px;flex-wrap:wrap;padding:8px;
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:16px;margin-bottom:25px;
+}
+.nav-btn {
+  flex:1;min-width:90px;padding:12px 14px;
+  color:var(--muted);background:transparent;border:0;
+  border-radius:10px;font-weight:700;
+}
+.nav-btn.active,.nav-btn:hover {background:var(--panel2);color:var(--text)}
+.page {display:none;animation:appear .3s ease}
+.page.active {display:block}
+@keyframes appear {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.hero {
+  padding:65px 25px;text-align:center;border-radius:25px;
+  background:radial-gradient(ellipse at 20% 20%,#6344a7 0%,transparent 50%),
+  radial-gradient(ellipse at 80% 80%,#8e326c 0%,transparent 50%),
+  linear-gradient(135deg,#24223f,#171727);
+  border:1px solid var(--border);overflow:hidden;position:relative;
+}
+.hero .tag {
+  display:inline-block;padding:7px 13px;border-radius:20px;
+  background:#ffffff18;color:#e4d8ff;font-size:12px;font-weight:800;
+}
+.hero h1 {font-size:clamp(35px,7vw,70px);margin:20px 0 12px;letter-spacing:-3px}
+.hero h1 span {color:#d3b4ff}
+.hero p {color:#e0d8f3;line-height:1.7;max-width:550px;margin:0 auto 25px}
+.big-button {
+  border:0;border-radius:15px;padding:17px 28px;
+  background:white;color:#252039;font-size:17px;font-weight:900;
+  box-shadow:0 8px 30px #0005;transition:.2s;
+}
+.big-button:hover {transform:scale(1.06) rotate(-1deg)}
+.stats {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin:20px 0;
+}
+.stat {
+  background:var(--panel);border:1px solid var(--border);
+  padding:19px;border-radius:16px;text-align:center;
+}
+.stat strong {font-size:25px;display:block;color:var(--accent)}
+.stat small {color:var(--muted)}
+.section-head {
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;flex-wrap:wrap;margin:28px 0 16px;
+}
+.section-head h2 {margin:0;font-size:22px}
+.muted {color:var(--muted)}
+.grid {
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));
+  gap:14px;
+}
+.site-card,.game-card {
+  background:var(--panel);border:1px solid var(--border);
+  padding:18px;border-radius:17px;transition:.2s;
+  position:relative;min-width:0;
+}
+.site-card:hover,.game-card:hover {
+  transform:translateY(-5px);border-color:var(--accent);
+  box-shadow:0 8px 25px var(--glow);
+}
+.site-icon {
+  width:53px;height:53px;border-radius:15px;
+  display:grid;place-items:center;font-size:27px;
+  background:var(--panel2);margin-bottom:15px;
+}
+.site-card h3,.game-card h3 {margin:0 0 8px}
+.site-card p,.game-card p {
+  font-size:13px;color:var(--muted);line-height:1.6;min-height:40px;
+}
+.card-bottom {display:flex;gap:8px;margin-top:15px}
+.card-bottom button,.card-bottom a {
+  flex:1;text-align:center;padding:10px;border-radius:10px;
+  border:1px solid var(--border);background:var(--panel2);
+  color:var(--text);font-weight:700;font-size:12px;
+}
+.card-bottom a {background:var(--accent);color:#171322;border:0}
+.heart {position:absolute;right:14px;top:14px;border:0;background:none;color:var(--muted);font-size:21px}
+.heart.saved {color:#ff6c9e}
+.search {
+  width:100%;padding:15px 17px;background:var(--panel);
+  color:var(--text);border:1px solid var(--border);
+  border-radius:13px;outline:none;margin-bottom:17px;
+}
+.search:focus {border-color:var(--accent)}
+.filters {display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filter {
+  padding:9px 14px;border:1px solid var(--border);
+  border-radius:30px;background:var(--panel);color:var(--muted);
+  font-size:12px;font-weight:700;
+}
+.filter.active {background:var(--accent);color:#171322;border-color:var(--accent)}
+.game-area {
+  background:var(--panel);border:1px solid var(--border);
+  padding:25px;border-radius:18px;margin-top:16px;text-align:center;
+}
+.game-area h2 {margin-top:0}
+.game-area button {margin:5px}
+.game-display {font-size:45px;font-weight:900;margin:20px}
+.theme-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.theme-choice {
+  padding:17px;border-radius:14px;border:2px solid var(--border);
+  background:var(--panel);color:var(--text);font-weight:800;
+}
+.theme-choice:hover {border-color:var(--accent)}
+.theme-dot {display:inline-block;width:15px;height:15px;border-radius:50%;margin-right:7px}
+footer {border-top:1px solid var(--border);margin-top:45px;padding:25px;text-align:center;color:var(--muted);font-size:12px}
+.toast {
+  position:fixed;bottom:25px;left:50%;transform:translate(-50%,100px);
+  background:var(--accent);color:#171322;padding:13px 22px;
+  border-radius:12px;font-weight:800;z-index:10;transition:.3s;
+}
+.toast.show {transform:translate(-50%,0)}
+.empty {text-align:center;padding:50px 15px;color:var(--muted)}
+@media(max-width:600px){
+  .app{padding:12px}
+  .hero{padding:48px 15px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:last-child{grid-column:span 2}
+  .logo{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🌐</div>
+    THE <span>USELESS</span> WEB
+  </div>
+  <div class="header-actions">
+    <button class="btn" onclick="toggleSound()" id="soundBtn">🔊 Sound ON</button>
+    <button class="btn" onclick="randomSite()">🎲 Random</button>
+    <button class="btn" onclick="showPage('themes')">🎨 Themes</button>
+  </div>
+</header>
+
+<nav>
+  <button class="nav-btn active" onclick="showPage('home',this)">🏠 Home</button>
+  <button class="nav-btn" onclick="showPage('explore',this)">🌐 Explore</button>
+  <button class="nav-btn" onclick="showPage('games',this)">🎮 Mini Games</button>
+  <button class="nav-btn" onclick="showPage('favorites',this)">⭐ Favorites</button>
+  <button class="nav-btn" onclick="showPage('themes',this)">🎨 Themes</button>
+</nav>
+
+<!-- HOME -->
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="tag">✦ THE INTERNET'S LEAST PRODUCTIVE PLACE ✦</div>
+    <h1>Got nothing to do?<br><span>Good.</span></h1>
+    <p>Discover weird websites, waste your time, play pointless games, and explore the internet's strangest corners.</p>
+    <button class="big-button" onclick="randomSite()">🎲 TAKE ME SOMEWHERE!</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><strong id="visitCount">0</strong><small>Websites visited</small></div>
+    <div class="stat"><strong id="favoriteCount">0</strong><small>Saved favorites</small></div>
+    <div class="stat"><strong id="clickCount">0</strong><small>Buttons clicked</small></div>
+  </div>
+
+  <div class="section-head">
+    <h2>🔥 Random picks</h2>
+    <button class="btn" onclick="showPage('explore')">Explore all →</button>
+  </div>
+  <div class="grid" id="featured"></div>
+
+  <div class="section-head"><h2>🎮 Need more distractions?</h2></div>
+  <div class="grid">
+    <div class="game-card">
+      <div class="site-icon">👆</div>
+      <h3>Ultimate Clicker</h3>
+      <p>Click a button. Get points. Achieve absolutely nothing.</p>
+      <button class="btn primary" onclick="showPage('games')">Play now →</button>
+    </div>
+    <div class="game-card">
+      <div class="site-icon">🧠</div>
+      <h3>Random Facts</h3>
+      <p>Learn information that will probably never help you.</p>
+      <button class="btn primary" onclick="randomFact()">Get a fact →</button>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLORE -->
+<section class="page" id="explore">
+  <div class="section-head">
+    <h2>🌐 Explore the internet</h2>
+    <span class="muted" id="resultCount"></span>
+  </div>
+  <input class="search" id="search" placeholder="🔎 Search websites..." oninput="renderSites()">
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="siteGrid"></div>
+</section>
+
+<!-- GAMES -->
+<section class="page" id="games">
+  <div class="section-head">
+    <h2>🎮 The useless arcade</h2>
+    <span class="muted">Completely unnecessary entertainment</span>
+  </div>
+
+  <div class="grid">
+    <div class="game-card">
+      <div class="site-icon">👆</div>
+      <h3>Clicker Madness</h3>
+      <p>Click as many times as you want. Buy upgrades with your points.</p>
+      <button class="btn primary" onclick="openGame('clicker')">Play →</button>
+    </div>
+    <div class="game-card">
+      <div class="site-icon">⚡</div>
+      <h3>Reaction Test</h3>
+      <p>Test how fast you can react to a changing screen.</p>
+      <button class="btn primary" onclick="openGame('reaction')">Play →</button>
+    </div>
+    <div class="game-card">
+      <div class="site-icon">🪙</div>
+      <h3>Coin Flipper</h3>
+      <p>Make an important decision with absolutely no science.</p>
+      <button class="btn primary" onclick="openGame('coin')">Play →</button>
+    </div>
+    <div class="game-card">
+      <div class="site-icon">🎯</div>
+      <h3>Number Guess</h3>
+      <p>Can you guess the secret number between 1 and 100?</p>
+      <button class="btn primary" onclick="openGame('guess')">Play →</button>
+    </div>
+    <div class="game-card">
+      <div class="site-icon">🎲</div>
+      <h3>Dice Roller</h3>
+      <p>Roll a virtual dice and see what happens.</p>
+      <button class="btn primary" onclick="openGame('dice')">Play →</button>
+    </div>
+    <div class="game-card">
+      <div class="site-icon">🧠</div>
+      <h3>Random Facts</h3>
+      <p>Discover some completely unnecessary knowledge.</p>
+      <button class="btn primary" onclick="openGame('facts')">Play →</button>
+    </div>
+  </div>
+
+  <div class="game-area" id="gameArea">
+    <h2>🎮 Choose a game!</h2>
+    <p class="muted">Your next several hours of procrastination start here.</p>
+  </div>
+</section>
+
+<!-- FAVORITES -->
+<section class="page" id="favorites">
+  <div class="section-head">
+    <h2>⭐ Your favorite websites</h2>
+    <button class="btn" onclick="clearFavorites()">Clear favorites</button>
+  </div>
+  <div class="grid" id="favoriteGrid"></div>
+</section>
+
+<!-- THEMES -->
+<section class="page" id="themes">
+  <div class="section-head">
+    <h2>🎨 Customize your experience</h2>
+  </div>
+  <p class="muted">Pick your favorite colorway. Your choice is saved automatically.</p>
+  <div class="theme-grid">
+    <button class="theme-choice" onclick="setTheme('purple')"><span class="theme-dot" style="background:#a78bfa"></span>Midnight Purple</button>
+    <button class="theme-choice" onclick="setTheme('pink')"><span class="theme-dot" style="background:#f472b6"></span>Bubblegum Pink</button>
+    <button class="theme-choice" onclick="setTheme('blue')"><span class="theme-dot" style="background:#38bdf8"></span>Ocean Blue</button>
+    <button class="theme-choice" onclick="setTheme('green')"><span class="theme-dot" style="background:#4ade80"></span>Neon Green</button>
+    <button class="theme-choice" onclick="setTheme('orange')"><span class="theme-dot" style="background:#fb923c"></span>Sunset Orange</button>
+    <button class="theme-choice" onclick="setTheme('red')"><span class="theme-dot" style="background:#fb7185"></span>Cherry Red</button>
+  </div>
+  <div class="game-area">
+    <h2>✨ More customization</h2>
+    <button class="btn" onclick="toggleSound()">🔊 Toggle sound effects</button>
+    <button class="btn" onclick="resetStats()">♻️ Reset statistics</button>
+    <button class="btn" onclick="showPage('home')">🏠 Back home</button>
+  </div>
+</section>
+
+<footer>
+  THE USELESS WEB — UNLIMITED EDITION<br><br>
+  Made for people with absolutely nothing better to do.<br>
+  Not affiliated with the external websites listed here.
+</footer>
+</div>
+
+<div class="toast" id="toast">Hello!</div>
+
+<script>
+const sites = [
+ {name:"Pointer Pointer",icon:"👆",category:"Weird",description:"Move your cursor and discover a picture pointing directly at it.",url:"https://pointerpointer.com"},
+ {name:"Cat Bounce",icon:"🐈",category:"Animals",description:"A website full of bouncing cats. That's literally it.",url:"https://cat-bounce.com"},
+ {name:"Koalas to the Max",icon:"🐨",category:"Interactive",description:"Move your mouse to reveal a surprising picture.",url:"https://koalastothemax.com"},
+ {name:"Neal.fun",icon:"🧪",category:"Interactive",description:"A collection of incredibly creative internet experiments.",url:"https://neal.fun"},
+ {name:"Zoomquilt",icon:"🌀",category:"Visual",description:"An endlessly zooming painting that goes on forever.",url:"https://zoomquilt.org"},
+ {name:"Falling Falling",icon:"⬇️",category:"Weird",description:"Watch things fall endlessly. Don't ask why.",url:"https://fallingfalling.com"},
+ {name:"Hacker Typer",icon:"💻",category:"Interactive",description:"Type random keys and pretend you're a movie hacker.",url:"https://hackertyper.net"},
+ {name:"Find the Invisible Cow",icon:"🐄",category:"Games",description:"Find the invisible cow using sound clues.",url:"https://findtheinvisiblecow.com"},
+ {name:"The Useless Web",icon:"🌐",category:"Weird",description:"The original random website generator.",url:"https://theuselessweb.com"},
+ {name:"Long Doge Challenge",icon:"🐕",category:"Animals",description:"An extremely long doge. It just keeps going.",url:"https://longdogechallenge.com"},
+ {name:"Bored Button",icon:"🔴",category:"Games",description:"Press a button and discover something random.",url:"https://www.boredbutton.com"},
+ {name:"Quick Draw",icon:"✏️",category:"Games",description:"Can Google's AI guess what you're drawing?",url:"https://quickdraw.withgoogle.com"},
+ {name:"Paper Toilet",icon:"🧻",category:"Interactive",description:"Pull an absolutely unnecessary amount of toilet paper.",url:"https://papertoilet.com"},
+ {name:"Eel Slap",icon:"🐟",category:"Weird",description:"A very strange website with one strange purpose.",url:"https://eelslap.com"},
+ {name:"Scream Into the Void",icon:"🕳️",category:"Weird",description:"Type something and send it into the void.",url:"https://screamintothevoid.com"},
+ {name:"Pointer Pointer 2",icon:"🖱️",category:"Visual",description:"Another excuse to move your mouse around.",url:"https://pointerpointer.com"},
+ {name:"Staggering Beauty",icon:"🪱",category:"Visual",description:"Move your mouse and watch a strange animation.",url:"https://www.staggeringbeauty.com"},
+ {name:"Is It Christmas?",icon:"🎄",category:"Weird",description:"Find out if it's Christmas. Every single day.",url:"https://isitchristmas.com"},
+ {name:"The Zen Zone",icon:"🌿",category:"Visual",description:"Take a little break from the internet chaos.",url:"https://www.calm.com"},
+ {name:"Radio Garden",icon:"📻",category:"Interactive",description:"Explore radio stations from around the world.",url:"https://radio.garden"},
+ {name:"Window Swap",icon:"🪟",category:"Visual",description:"Look through somebody else's window around the world.",url:"https://www.window-swap.com"},
+ {name:"Space Elevator",icon:"🚀",category:"Interactive",description:"Explore the scale of the universe.",url:"https://neal.fun/space-elevator/"},
+ {name:"Spend Bill Gates' Money",icon:"💸",category:"Games",description:"Try spending a billionaire's money.",url:"https://neal.fun/spend/"},
+ {name:"The Deep Sea",icon:"🐠",category:"Visual",description:"Explore the incredible depths of the ocean.",url:"https://neal.fun/deep-sea/"},
+ {name:"Life Stats",icon:"📊",category:"Interactive",description:"Explore interesting statistics about your life.",url:"https://neal.fun/life-stats/"},
+ {name:"Absurd Trolley Problems",icon:"🚋",category:"Games",description:"Make some ridiculous moral decisions.",url:"https://neal.fun/absurd-trolley-problems/"},
+ {name:"Internet Artifacts",icon:"📦",category:"Weird",description:"Explore strange things from the internet.",url:"https://neal.fun/internet-artifacts/"},
+ {name:"Asteroid Launcher",icon:"☄️",category:"Interactive",description:"Explore a fictional asteroid impact simulator.",url:"https://neal.fun/asteroid-launcher/"},
+ {name:"The Password Game",icon:"🔐",category:"Games",description:"Try to create a password with increasingly ridiculous rules.",url:"https://neal.fun/password-game/"},
+ {name:"Infinite Craft",icon:"🧱",category:"Games",description:"Combine elements to discover endless creations.",url:"https://neal.fun/infinite-craft/"}
+];
+
+const categories=["All","Weird","Games","Animals","Interactive","Visual"];
+let activeCategory="All";
+let favorites=JSON.parse(localStorage.getItem("uw_favorites")||"[]");
+let visits=Number(localStorage.getItem("uw_visits")||0);
+let clicks=Number(localStorage.getItem("uw_clicks")||0);
+let sound=true;
+let toastTimer;
+
+function save(){
+ localStorage.setItem("uw_favorites",JSON.stringify(favorites));
+ localStorage.setItem("uw_visits",visits);
+ localStorage.setItem("uw_clicks",clicks);
+ updateStats();
+}
+function updateStats(){
+ document.getElementById("visitCount").textContent=visits;
+ document.getElementById("favoriteCount").textContent=favorites.length;
+ document.getElementById("clickCount").textContent=clicks;
+}
+function toast(message){
+ const t=document.getElementById("toast");
+ t.textContent=message;t.classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>t.classList.remove("show"),2200);
+}
+function beep(){
+ if(!sound)return;
+ try{
+ const ctx=new(window.AudioContext||window.webkitAudioContext)();
+ const osc=ctx.createOscillator();
+ const gain=ctx.createGain();
+ osc.connect(gain);gain.connect(ctx.destination);
+ osc.frequency.value=550;
+ gain.gain.value=.04;
+ osc.start();
+ osc.stop(ctx.currentTime+.06);
+ }catch(e){}
+}
+function toggleSound(){
+ sound=!sound;
+ document.getElementById("soundBtn").textContent=sound?"🔊 Sound ON":"🔇 Sound OFF";
+ toast(sound?"Sound enabled!":"Sound disabled!");
+ beep();
+}
+function showPage(page,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(page).classList.add("active");
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ else{
+ const match=[...document.querySelectorAll(".nav-btn")].find(b=>b.textContent.toLowerCase().includes(page));
+ if(match)match.classList.add("active");
+ }
+ if(page==="favorites")renderFavorites();
+ if(page==="explore")renderSites();
+ beep();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function card(site){
+ const saved=favorites.includes(site.name);
+ return `<article class="site-card">
+ <button class="heart ${saved?"saved":""}" onclick="toggleFavorite('${site.name.replace(/'/g,"\\'")}')" title="Favorite">${saved?"♥":"♡"}</button>
+ <div class="site-icon">${site.icon}</div>
+ <h3>${site.name}</h3>
+ <p>${site.description}</p>
+ <div class="card-bottom">
+ <a href="${site.url}" target="_blank" rel="noopener noreferrer" onclick="countVisit()">VISIT ↗</a>
+ <button onclick="copyLink('${site.url}')">🔗 Copy</button>
+ </div>
+ </article>`;
+}
+function renderFeatured(){
+ const picks=[...sites].sort(()=>Math.random()-.5).slice(0,4);
+ document.getElementById("featured").innerHTML=picks.map(card).join("");
+}
+function renderSites(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const filtered=sites.filter(s=>
+ (activeCategory==="All"||s.category===activeCategory)&&
+ (s.name+" "+s.description+" "+s.category).toLowerCase().includes(q)
+ );
+ document.getElementById("siteGrid").innerHTML=filtered.length?filtered.map(card).join(""):'<div class="empty">No websites found. Try another search! 🔎</div>';
+ document.getElementById("resultCount").textContent=filtered.length+" websites";
+}
+function makeFilters(){
+ document.getElementById("filters").innerHTML=categories.map(c=>
+ `<button class="filter ${c===activeCategory?"active":""}" onclick="setFilter('${c}')">${c}</button>`
+ ).join("");
+}
+function setFilter(category){
+ activeCategory=category;makeFilters();renderSites();beep();
+}
+function renderFavorites(){
+ const found=sites.filter(s=>favorites.includes(s.name));
+ document.getElementById("favoriteGrid").innerHTML=found.length?found.map(card).join():'<div class="empty">⭐ Nothing saved yet! Visit Explore and press the heart on a website you like.</div>';
+}
+function toggleFavorite(name){
+ if(favorites.includes(name)){
+ favorites=favorites.filter(x=>x!==name);toast("Removed from favorites");
+ }else{favorites.push(name);toast("⭐ Added to favorites!");}
+ save();renderSites();renderFavorites();renderFeatured();beep();
+}
+function clearFavorites(){
+ if(confirm("Remove all your saved websites?")){
+ favorites=[];save();renderFavorites();renderSites();toast("Favorites cleared");
+ }
+}
+function countVisit(){visits++;clicks++;save();beep()}
+function randomSite(){
+ const site=sites[Math.floor(Math.random()*sites.length)];
+ visits++;clicks++;save();beep();
+ toast("Taking you to "+site.name+"!");
+ setTimeout(()=>window.open(site.url,"_blank","noopener"),250);
+}
+async function copyLink(url){
+ try{await navigator.clipboard.writeText(url);toast("Link copied!");}
+ catch(e){toast("Copy unavailable in this browser.");}
+}
+function resetStats(){
+ if(confirm("Reset your visit and click statistics?")){
+ visits=0;clicks=0;save();toast("Statistics reset!");
+ }
+}
+function setTheme(theme){
+ const themes={
+ purple:["#10101b","#191929","#222238","#f5f4ff","#9999b5","#a78bfa","#f472b6"],
+ pink:["#1c1019","#291522","#392035","#fff2fa","#d2aabd","#f472b6","#fb9bc8"],
+ blue:["#081522","#10243a","#19334d","#effaff","#99b9d1","#38bdf8","#818cf8"],
+ green:["#0b1711","#14251b","#203c2a","#f0fff3","#a1b8a5","#4ade80","#a3e635"],
+ orange:["#1b120b","#2a1b11","#3d291a","#fff8ef","#c9ac91","#fb923c","#facc15"],
+ red:["#1c0d13","#29151d","#3a202b","#fff1f3","#c9a0a9","#fb7185","#f43f5e"]
+ };
+ const t=themes[theme];
+ ["--bg","--panel","--panel2","--text","--muted","--accent","--accent2"].forEach((v,i)=>document.documentElement.style.setProperty(v,t[i]));
+ localStorage.setItem("uw_theme",theme);
+ toast(theme.toUpperCase()+" theme activated!");
+ beep();
+}
+const facts=[
+ "Octopuses have three hearts.",
+ "A group of flamingos is called a flamboyance.",
+ "Bananas are technically berries.",
+ "Wombat droppings are cube-shaped.",
+ "A day on Venus is longer than its year.",
+ "The Eiffel Tower can become slightly taller in summer.",
+ "Sharks are older than trees.",
+ "Honey can last for an incredibly long time when stored properly.",
+ "There are more possible chess games than atoms in the observable universe.",
+ "A cloud can weigh hundreds of thousands of kilograms.",
+ "The heart of a blue whale is enormous.",
+ "Some turtles can breathe through specialized tissues near their tails."
+];
+function randomFact(){
+ const fact=facts[Math.floor(Math.random()*facts.length)];
+ toast(fact);
+}
+let clickPoints=0,clickPower=1,secretNumber=0,reactionStart=0,reactionTimer=null,reactionReady=false;
+function openGame(game){
+ const area=document.getElementById("gameArea");
+ if(game==="clicker"){
+ clickPoints=0;clickPower=1;
+ area.innerHTML=`<h2>👆 Clicker Madness</h2>
+ <p class="muted">Click the big button to earn points. Buy upgrades!</p>
+ <div class="game-display" id="points">0</div>
+ <button class="big-button" onclick="addPoints()">CLICK ME!</button>
+ <p id="powerText">Power: 1 per click</p>
+ <button class="btn" onclick="buyUpgrade()">⬆️ Upgrade (50 points)</button>
+ <button class="btn" onclick="resetClicker()">Reset</button>`;
+ }
+ if(game==="reaction"){
+ area.innerHTML=`<h2>⚡ Reaction Test</h2>
+ <p class="muted">Press start, wait for green, then click as quickly as possible.</p>
+ <button class="big-button" id="reactionButton" style="background:#64748b;color:white" onclick="reactionAction()">START</button>
+ <div class="game-display" id="reactionResult">Ready?</div>`;
+ reactionReady=false;clearTimeout(reactionTimer);
+ }
+ if(game==="coin"){
+ area.innerHTML=`<h2>🪙 Coin Flipper</h2>
+ <div class="game-display" id="coinResult">🪙</div>
+ <button class="big-button" onclick="flipCoin()">FLIP COIN</button>
+ <p id="coinMessage" class="muted">Heads or tails?</p>`;
+ }
+ if(game==="guess"){
+ secretNumber=Math.floor(Math.random()*100)+1;
+ area.innerHTML=`<h2>🎯 Guess the Number</h2>
+ <p>I'm thinking of a number between 1 and 100.</p>
+ <input class="search" id="guessInput" type="number" min="1" max="100" placeholder="Enter your guess">
+ <button class="btn primary" onclick="guessNumber()">GUESS</button>
+ <div id="guessResult" class="game-display">❓</div>
+ <button class="btn" onclick="openGame('guess')">New number</button>`;
+ }
+ if(game==="dice"){
+ area.innerHTML=`<h2>🎲 Dice Roller</h2>
+ <div class="game-display" id="diceResult">🎲</div>
+ <button class="big-button" onclick="rollDice()">ROLL DICE</button>
+ <p id="diceMessage" class="muted">Roll a six-sided dice.</p>`;
+ }
+ if(game==="facts"){
+ area.innerHTML=`<h2>🧠 Useless Facts</h2>
+ <div class="game-display" style="font-size:24px" id="factDisplay">Ready for some knowledge?</div>
+ <button class="big-button" onclick="nextFact()">ANOTHER FACT!</button>`;
+ }
+ area.scrollIntoView({behavior:"smooth",block:"center"});
+ beep();
+}
+function addPoints(){
+ clickPoints+=clickPower;clicks++;save();
+ document.getElementById("points").textContent=clickPoints.toLocaleString();
+}
+function buyUpgrade(){
+ if(clickPoints>=50){
+ clickPoints-=50;clickPower++;
+ document.getElementById("points").textContent=clickPoints;
+ document.getElementById("powerText").textContent="Power: "+clickPower+" per click";
+ toast("Upgrade purchased!");
+ }else toast("You need 50 points!");
+}
+function resetClicker(){openGame("clicker")}
+function reactionAction(){
+ const b=document.getElementById("reactionButton");
+ if(!reactionReady&&reactionTimer===null){
+ b.textContent="WAIT...";b.style.background="#dc5252";
+ document.getElementById("reactionResult").textContent="Don't click yet!";
+ reactionTimer=setTimeout(()=>{
+ reactionTimer=null;reactionReady=true;reactionStart=performance.now();
+ b.textContent="CLICK NOW!";b.style.background="#16a34a";
+ },1500+Math.random()*4000);
+ }else if(reactionTimer!==null){
+ clearTimeout(reactionTimer);reactionTimer=null;
+ b.textContent="TRY AGAIN";b.style.background="#64748b";
+ document.getElementById("reactionResult").textContent="Too early!";
+ }else if(reactionReady){
+ const time=Math.round(performance.now()-reactionStart);
+ document.getElementById("reactionResult").textContent=time+" ms";
+ b.textContent="PLAY AGAIN";b.style.background="#64748b";
+ reactionReady=false;
+ }
+}
+function flipCoin(){
+ const result=Math.random()<.5?"HEADS":"TAILS";
+ document.getElementById("coinResult").textContent=result==="HEADS"?"👑":"🪙";
+ document.getElementById("coinMessage").textContent="You got "+result+"!";
+}
+function guessNumber(){
+ const val=Number(document.getElementById("guessInput").value);
+ const result=document.getElementById("guessResult");
+ if(!val||val<1||val>100){result.textContent="Enter 1–100!";return}
+ if(val===secretNumber){result.textContent="🎉 YOU GOT IT!";toast("Correct!");}
+ else result.textContent=val<secretNumber?"📈 Too low!":"📉 Too high!";
+}
+function rollDice(){
+ const n=Math.floor(Math.random()*6)+1;
+ document.getElementById("diceResult").textContent=["⚀","⚁","⚂","⚃","⚄","⚅"][n-1];
+ document.getElementById("diceMessage").textContent="You rolled a "+n+"!";
+}
+function nextFact(){
+ document.getElementById("factDisplay").textContent=facts[Math.floor(Math.random()*facts.length)];
+}
+makeFilters();
+renderFeatured();
+renderSites();
+updateStats();
+const savedTheme=localStorage.getItem("uw_theme");
+if(savedTheme)setTheme(savedTheme);
+</script>
+</body>
+</html>
